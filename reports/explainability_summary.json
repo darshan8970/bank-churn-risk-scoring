@@ -1,0 +1,380 @@
+{
+  "best_model_name": "Gradient Boosting",
+  "shap_method": "Surrogate LightGBM exact TreeSHAP (pred_contrib=True)",
+  "shap_base_value_log_odds": -2.06976,
+  "top_10_shap_features": [
+    {
+      "feature": "NumOfProducts",
+      "mean_abs_shap": 0.7643499970436096,
+      "normalized_model_importance": 0.23258
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.7183399796485901,
+      "normalized_model_importance": 0.33828
+    },
+    {
+      "feature": "IsActiveMember",
+      "mean_abs_shap": 0.28981998562812805,
+      "normalized_model_importance": 0.05329
+    },
+    {
+      "feature": "Gender_Female",
+      "mean_abs_shap": 0.22538000345230103,
+      "normalized_model_importance": 0.00595
+    },
+    {
+      "feature": "Balance",
+      "mean_abs_shap": 0.16574999690055847,
+      "normalized_model_importance": 0.06393
+    },
+    {
+      "feature": "BalanceToSalaryRatio",
+      "mean_abs_shap": 0.15443000197410583,
+      "normalized_model_importance": 0.04805
+    },
+    {
+      "feature": "Geography_Germany",
+      "mean_abs_shap": 0.15049999952316284,
+      "normalized_model_importance": 0.0579
+    },
+    {
+      "feature": "TenureToAgeRatio",
+      "mean_abs_shap": 0.14583000540733337,
+      "normalized_model_importance": 0.01668
+    },
+    {
+      "feature": "EngagementProductInteraction",
+      "mean_abs_shap": 0.14454999566078186,
+      "normalized_model_importance": 0.06476
+    },
+    {
+      "feature": "CreditScore",
+      "mean_abs_shap": 0.11445000022649765,
+      "normalized_model_importance": 0.03209
+    }
+  ],
+  "permutation_importance_raw": [
+    {
+      "raw_feature": "Age",
+      "perm_auc_importance_mean": 0.12265,
+      "perm_auc_importance_std": 0.00633
+    },
+    {
+      "raw_feature": "NumOfProducts",
+      "perm_auc_importance_mean": 0.11652,
+      "perm_auc_importance_std": 0.00968
+    },
+    {
+      "raw_feature": "IsActiveMember",
+      "perm_auc_importance_mean": 0.03208,
+      "perm_auc_importance_std": 0.00387
+    },
+    {
+      "raw_feature": "Balance",
+      "perm_auc_importance_mean": 0.03127,
+      "perm_auc_importance_std": 0.00505
+    },
+    {
+      "raw_feature": "Geography",
+      "perm_auc_importance_mean": 0.0196,
+      "perm_auc_importance_std": 0.00171
+    },
+    {
+      "raw_feature": "Gender",
+      "perm_auc_importance_mean": 0.00818,
+      "perm_auc_importance_std": 0.00182
+    },
+    {
+      "raw_feature": "CreditScore",
+      "perm_auc_importance_mean": 0.00171,
+      "perm_auc_importance_std": 0.00094
+    },
+    {
+      "raw_feature": "Year",
+      "perm_auc_importance_mean": 0.0,
+      "perm_auc_importance_std": 0.0
+    },
+    {
+      "raw_feature": "Surname",
+      "perm_auc_importance_mean": 0.0,
+      "perm_auc_importance_std": 0.0
+    },
+    {
+      "raw_feature": "CustomerId",
+      "perm_auc_importance_mean": 0.0,
+      "perm_auc_importance_std": 0.0
+    },
+    {
+      "raw_feature": "HasCrCard",
+      "perm_auc_importance_mean": -0.00032,
+      "perm_auc_importance_std": 0.00026
+    },
+    {
+      "raw_feature": "Tenure",
+      "perm_auc_importance_mean": -0.00081,
+      "perm_auc_importance_std": 0.00126
+    },
+    {
+      "raw_feature": "EstimatedSalary",
+      "perm_auc_importance_mean": -0.00107,
+      "perm_auc_importance_std": 0.00121
+    }
+  ],
+  "pdp_curves": {
+    "Age": {
+      "values": [
+        18.0,
+        20.0,
+        22.0,
+        24.0,
+        26.0,
+        28.0,
+        30.0,
+        32.0,
+        34.0,
+        36.0,
+        38.0,
+        40.0,
+        42.0,
+        44.0,
+        46.0,
+        48.0,
+        50.0,
+        52.0,
+        54.0,
+        56.0,
+        58.0,
+        60.0,
+        62.0,
+        64.0,
+        66.0,
+        68.0,
+        70.0,
+        72.0,
+        74.0,
+        76.0,
+        78.0,
+        80.0
+      ],
+      "mean_churn_probability": [
+        0.1186,
+        0.0947,
+        0.0956,
+        0.0985,
+        0.0958,
+        0.0974,
+        0.0983,
+        0.1005,
+        0.1027,
+        0.1213,
+        0.1396,
+        0.1852,
+        0.2039,
+        0.2724,
+        0.3312,
+        0.3883,
+        0.416,
+        0.4699,
+        0.5116,
+        0.5262,
+        0.4958,
+        0.4865,
+        0.4889,
+        0.4432,
+        0.3881,
+        0.3473,
+        0.3142,
+        0.2672,
+        0.1085,
+        0.0994,
+        0.1015,
+        0.0982
+      ]
+    },
+    "CreditScore": {
+      "values": [
+        350.0,
+        367.24,
+        384.48,
+        401.72,
+        418.97,
+        436.21,
+        453.45,
+        470.69,
+        487.93,
+        505.17,
+        522.41,
+        539.66,
+        556.9,
+        574.14,
+        591.38,
+        608.62,
+        625.86,
+        643.1,
+        660.34,
+        677.59,
+        694.83,
+        712.07,
+        729.31,
+        746.55,
+        763.79,
+        781.03,
+        798.28,
+        815.52,
+        832.76,
+        850.0
+      ],
+      "mean_churn_probability": [
+        0.6564,
+        0.6564,
+        0.576,
+        0.5209,
+        0.2562,
+        0.2148,
+        0.1957,
+        0.2079,
+        0.2022,
+        0.2019,
+        0.2233,
+        0.2074,
+        0.2066,
+        0.2025,
+        0.2012,
+        0.203,
+        0.2045,
+        0.1998,
+        0.1955,
+        0.1892,
+        0.192,
+        0.1926,
+        0.2043,
+        0.2068,
+        0.2077,
+        0.203,
+        0.191,
+        0.1895,
+        0.1899,
+        0.1763
+      ]
+    },
+    "Balance": {
+      "values": [
+        0.0,
+        7586.21,
+        15172.41,
+        22758.62,
+        30344.83,
+        37931.03,
+        45517.24,
+        53103.45,
+        60689.66,
+        68275.86,
+        75862.07,
+        83448.28,
+        91034.48,
+        98620.69,
+        106206.9,
+        113793.1,
+        121379.31,
+        128965.52,
+        136551.72,
+        144137.93,
+        151724.14,
+        159310.34,
+        166896.55,
+        174482.76,
+        182068.97,
+        189655.17,
+        197241.38,
+        204827.59,
+        212413.79,
+        220000.0
+      ],
+      "mean_churn_probability": [
+        0.2047,
+        0.263,
+        0.2495,
+        0.2391,
+        0.2308,
+        0.2133,
+        0.2041,
+        0.1964,
+        0.1884,
+        0.1873,
+        0.1843,
+        0.1839,
+        0.1998,
+        0.1999,
+        0.2107,
+        0.2145,
+        0.212,
+        0.2039,
+        0.1971,
+        0.198,
+        0.18,
+        0.1826,
+        0.1792,
+        0.2153,
+        0.2633,
+        0.2543,
+        0.2925,
+        0.4142,
+        0.4697,
+        0.4853
+      ]
+    },
+    "NumOfProducts": {
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "mean_churn_probability": [
+        0.2657,
+        0.1096,
+        0.7597,
+        0.8518
+      ]
+    },
+    "IsActiveMember": {
+      "values": [
+        0.0,
+        1.0
+      ],
+      "mean_churn_probability": [
+        0.2671,
+        0.161
+      ]
+    },
+    "Tenure": {
+      "values": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "mean_churn_probability": [
+        0.2272,
+        0.2065,
+        0.1969,
+        0.2021,
+        0.1993,
+        0.196,
+        0.1957,
+        0.1947,
+        0.1945,
+        0.201,
+        0.196
+      ]
+    }
+  }
+}
