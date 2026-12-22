@@ -35,16 +35,30 @@ from src.config import (
     VALID_GENDERS,
     VALID_GEOGRAPHIES,
 )
+import src.preprocessing  # noqa: F401  (required when unpickling custom transformer)
 from src.preprocessing import get_transformed_feature_names
 
 
 @lru_cache(maxsize=1)
 def load_model_bundle() -> tuple[Any, dict]:
-    """Load and cache the trained best-model pipeline and metadata."""
-    pipeline = joblib.load(BEST_MODEL_PATH)
-    with open(MODEL_METADATA_PATH, "r", encoding="utf-8") as f:
-        metadata = json.load(f)
-    return pipeline, metadata
+    """Load and cache the trained best-model pipeline and metadata.
+
+    Falls back to retraining from the bundled CSV if a cross-version
+    pickle incompatibility (ModuleNotFoundError) ever occurs on cloud hosting.
+    """
+    try:
+        pipeline = joblib.load(BEST_MODEL_PATH)
+        with open(MODEL_METADATA_PATH, "r", encoding="utf-8") as f:
+            metadata = json.load(f)
+        return pipeline, metadata
+    except ModuleNotFoundError:
+        from src.train import train_and_evaluate
+
+        train_and_evaluate()
+        pipeline = joblib.load(BEST_MODEL_PATH)
+        with open(MODEL_METADATA_PATH, "r", encoding="utf-8") as f:
+            metadata = json.load(f)
+        return pipeline, metadata
 
 
 def _classify_risk_tier(probability: float) -> str:
@@ -116,7 +130,13 @@ def explain_customer(customer: Dict[str, Any], top_k: int = 8) -> Dict[str, Any]
         base_value = float(contrib[-1])
         method = "LightGBM native TreeSHAP"
     elif (BEST_MODEL_PATH.parent / "lightgbm.joblib").exists():
-        lgbm_pipe = joblib.load(BEST_MODEL_PATH.parent / "lightgbm.joblib")
+        try:
+            lgbm_pipe = joblib.load(BEST_MODEL_PATH.parent / "lightgbm.joblib")
+        except ModuleNotFoundError:
+            from src.train import train_and_evaluate
+
+            train_and_evaluate()
+            lgbm_pipe = joblib.load(BEST_MODEL_PATH.parent / "lightgbm.joblib")
         lgbm_eng = lgbm_pipe.named_steps["feature_engineer"].transform(df_row)
         lgbm_trans = lgbm_pipe.named_steps["preprocessor"].transform(lgbm_eng)
         contrib = np.asarray(lgbm_pipe.named_steps["model"].predict(lgbm_trans, pred_contrib=True), dtype=float)[0]
